@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="uz">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Do‘kon — Qarz daftar</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <h1>🧾 Do‘kon — Qarz daftar</h1>
+        <nav>
+          <button id="addTab" class="nav-btn active">➕ Qarz qo‘shish</button>
+          <button id="listTab" class="nav-btn">📋 Saqlangan qarzlar</button>
+        </nav>
+      </header>
+
+      <!-- Add -->
+      <section id="addSection" class="card">
+        <h2>Yangi qarz qo‘shish</h2>
+        <form id="entryForm">
+          <div class="row">
+            <label>Ism</label>
+            <input id="firstName" required />
+          </div>
+          <div class="row">
+            <label>Familya</label>
+            <input id="lastName" required />
+          </div>
+          <div class="row">
+            <label>Telefon raqam</label>
+            <input id="phone" placeholder="+998901234567" />
+          </div>
+          <div class="row">
+            <label>Qarz miqdori (so‘m)</label>
+            <input id="amount" type="number" min="0" required />
+          </div>
+          <div class="row">
+            <label>Sana (berilgan sana)</label>
+            <input id="date" type="date" required />
+          </div>
+
+          <div class="row">
+            <label>Qaytarish sanasi (qarz qaytarishi kerak bo‘lgan sana)</label>
+            <input id="repaymentDate" type="date" required />
+          </div>
+
+          <div class="row">
+            <label>Eslatma</label>
+            <textarea id="note" rows="2"></textarea>
+          </div>
+
+          <div class="row">
+            <label>SMS xabarnoma jo‘natilsinmi (qaytarish kuni)</label>
+            <select id="sendSms">
+              <option value="yes">Ha</option>
+              <option value="no">Yo‘q</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn">💾 Saqlash</button>
+        </form>
+      </section>
+
+      <!-- List -->
+      <section id="listSection" class="card hidden">
+        <h2>📋 Saqlangan qarzlar</h2>
+        <input
+          id="search"
+          placeholder="Ism yoki familya bo‘yicha qidirish..."
+          class="search"
+        />
+        <table id="dataTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Ism</th>
+              <th>Familya</th>
+              <th>Telefon</th>
+              <th>Miqdor</th>
+              <th>Berildi</th>
+              <th>Qaytarish</th>
+              <th>Status</th>
+              <th>Eslatma</th>
+              <th>Amal</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
